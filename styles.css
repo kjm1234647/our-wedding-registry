@@ -3,7 +3,7 @@
 html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}button,input,select{font:inherit}
 .topbar{height:68px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--paper)}
 .brand,.topbar nav a,.text-button{font-size:10px;letter-spacing:.18em;text-decoration:none;color:var(--ink)}.topbar nav{display:flex;gap:26px;align-items:center}.text-button{border:0;background:none;cursor:pointer;padding:8px}
-.hero{height:510px;position:relative;background:url("BFC87703-066B-4D9C-A8A6-D1AEC810FC32.PNG") center 48%/cover;display:grid;place-items:center;text-align:center;color:white}
+.hero{height:510px;position:relative;background:url("9888D102-A6A3-4DBD-AE63-7CBE75EC1D02.PNG") center 48%/cover;display:grid;place-items:center;text-align:center;color:white}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,31,24,.52),rgba(25,31,24,.18))}.hero-copy{position:relative;padding:20px}.kicker{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:var(--sage)}
 .hero .kicker{color:#f3f1e9}.hero h1{font:400 clamp(54px,8vw,90px)/1.02 "Playfair Display",serif;margin:20px 0}.hero h1 em{font-weight:400}.hero-sub{font:italic 20px "Playfair Display",serif}
 main{max-width:1160px;margin:auto;padding:80px 26px}.intro{text-align:center;max-width:620px;margin:0 auto 92px}.intro h2,.section-head h2,.modal h2{font:400 40px/1.15 "Playfair Display",serif;margin:15px 0}
