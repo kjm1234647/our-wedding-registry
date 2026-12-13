@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Wedding Registry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="topbar">
+  <a href="#" class="brand">OUR WEDDING</a>
+  <nav><a href="#wishlist">THE WISHLIST</a><a href="#note">A LITTLE NOTE</a><button id="adminOpen" class="text-button">ADMIN</button></nav>
+</header>
+<section class="hero"><div class="hero-shade"></div><div class="hero-copy"><p class="kicker">WITH LOVE & GRATITUDE</p><h1>Our Wedding<br><em>Registry</em></h1><p class="hero-sub">A new chapter, a home together.</p></div></section>
+<main>
+  <section class="intro" id="note"><p class="kicker">A LITTLE NOTE</p><h2>Your presence means<br>the world to us.</h2><p>For those who have kindly asked, we have put together a small collection of things we would love for our home. Please choose whatever feels right for you. Thank you for being part of our celebration.</p></section>
+  <section id="wishlist"><div class="section-head"><div><p class="kicker">THOUGHTFULLY CHOSEN</p><h2>The Wishlist</h2></div><p class="subtle">A few things for our home together.</p></div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-category="all">All gifts</button>
+      <button class="filter" data-category="Dining & Tableware">Dining & Tableware</button>
+      <button class="filter" data-category="Kitchen">Kitchen</button>
+      <button class="filter" data-category="Home & Living">Home & Living</button>
+    </div>
+    <div id="giftGrid" class="gift-grid"><div class="loading">Loading our wishlist…</div></div>
+  </section>
+  <section class="closing"><p class="kicker">THANK YOU</p><p class="closing-quote">“The greatest gift is having you celebrate this special day with us.”</p><p class="subtle">With love and gratitude.</p></section>
+</main>
+<footer>MADE WITH LOVE · OUR WEDDING REGISTRY</footer>
+
+<div class="modal-backdrop" id="reserveModal" hidden>
+  <section class="modal">
+    <button class="close" data-close="reserveModal" aria-label="Close">×</button>
+    <p class="kicker">RESERVE A GIFT</p><h2 id="reserveTitle">Your chosen gift</h2>
+    <p class="subtle">You may leave your name, or reserve anonymously. No email address is needed.</p>
+    <form id="reserveForm">
+      <input type="hidden" id="reserveGiftId">
+      <label>Your name <span class="optional">(optional)</span><input id="guestName" maxlength="100" autocomplete="name" placeholder="Your name (optional)"></label>
+      <p class="form-error" id="reserveError"></p>
+      <button class="primary" type="submit">Confirm reservation</button>
+    </form>
+  </section>
+</div>
+
+<div class="modal-backdrop" id="adminModal" hidden>
+  <section class="modal admin-modal">
+    <button class="close" data-close="adminModal" aria-label="Close">×</button>
+    <div id="adminLogin"><p class="kicker">PRIVATE AREA</p><h2>Admin Login</h2><p class="subtle">Sign in to manage your wedding wishlist.</p>
+      <form id="loginForm"><label>Email<input id="adminEmail" type="email" required autocomplete="username"></label><label>Password<input id="adminPassword" type="password" required autocomplete="current-password"></label><p class="form-error" id="loginError"></p><button class="primary" type="submit">Sign in</button></form>
+    </div>
+    <div id="adminPanel" hidden>
+      <p class="kicker">PRIVATE AREA</p><div class="admin-heading"><h2>Manage Wishlist</h2><button class="text-button" id="logout">Sign out</button></div>
+      <div class="admin-tabs"><button class="filter active" data-tab="products">Gifts</button><button class="filter" data-tab="reservations">Reservations</button></div>
+      <div id="adminProducts">
+        <form id="giftForm" class="gift-form">
+          <input type="hidden" id="giftId">
+          <label>Gift name<input id="giftName" required maxlength="120"></label>
+          <label>Category<select id="giftCategory"><option>Dining & Tableware</option><option>Kitchen</option><option>Home & Living</option></select></label>
+          <label>Brand / description<input id="giftBrand" maxlength="160"></label>
+          <label>Price (e.g. €89)<input id="giftPrice" maxlength="30"></label>
+          <label>Image URL<input id="giftImage" type="url" placeholder="https://…"></label>
+          <label>Shop URL<input id="giftShop" type="url" placeholder="https://…"></label>
+          <div class="form-actions"><button class="primary" type="submit">Save gift</button><button class="secondary" type="button" id="clearGift">Clear</button></div>
+          <p class="form-error" id="giftError"></p>
+        </form>
+        <div id="manageGiftList" class="manage-list"></div>
+      </div>
+      <div id="adminReservations" hidden><div id="reservationList" class="manage-list"></div></div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
